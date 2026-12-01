@@ -80,7 +80,7 @@ What is not tested: the pull itself (it needs the live service), the border sele
 
 Power line and substation data: (c) Commonwealth of Australia (Geoscience Australia) 2026, Electricity Infrastructure, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data was filtered to Victoria and reprojected from GDA2020 for web display. It is not endorsed by Geoscience Australia, is indicative only, and is not a substitute for Dial Before You Dig.
 
-State borders on the static plot are from Natural Earth (public domain). Base map tiles are (c) OpenStreetMap contributors.
+The Victoria border used to select features comes from Natural Earth (public domain); it is not drawn on the map. Base map tiles are (c) OpenStreetMap contributors.
 
 Any new data source needs its own attribution check before it is published.
 
