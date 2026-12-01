@@ -24,6 +24,7 @@
     (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>).
     Filtered to Victoria and reprojected from GDA2020 (EPSG:7844) for web display.
     Not endorsed by Geoscience Australia. Indicative only; not a substitute for Dial Before You Dig.
+    Data pulled on <span id="pulled"></span> (UTC).
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -77,17 +78,19 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
 
-    async function loadGeoJson(path) {
+    async function loadJson(path) {
       const response = await fetch(path);
       if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
       return response.json();
     }
 
     async function main() {
-      const [lines, substations] = await Promise.all([
-        loadGeoJson("../data/power_lines_vic.geojson"),
-        loadGeoJson("../data/substations_vic.geojson"),
+      const [lines, substations, info] = await Promise.all([
+        loadJson("../data/power_lines_vic.geojson"),
+        loadJson("../data/substations_vic.geojson"),
+        loadJson("../data/pull_info.json"),
       ]);
+      document.getElementById("pulled").textContent = info.pulled_utc.slice(0, 10);
 
       const lineLayer = L.geoJSON(lines, {
         style: lineStyle,

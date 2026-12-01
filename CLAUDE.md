@@ -2,8 +2,8 @@
 Power system modelling tool: maps Victorian electricity transmission infrastructure from Geoscience Australia open data. A Python pipeline produces GeoJSON, and a static Leaflet page in `map/` displays it. Scope is Victoria only for now.
 
 ## Layout
-- `pull_and_plot.py`: pulls substations and power lines, writes `data/substations_vic.geojson`, `data/power_lines_vic.geojson` and `data/vic_network.png`
-- `map/index.html`: static interactive map, loads `../data/*.geojson`
+- `pull.py`: pulls substations and power lines, writes `data/substations_vic.geojson`, `data/power_lines_vic.geojson` and `data/pull_info.json` (the pull time). The files in `data/` are committed so the map and tests work without downloading; re-run `python pull.py` only to refresh them
+- `map/index.html`: static interactive map, loads `../data/*.geojson` and `../data/pull_info.json`
 - `tests/`: pytest; `.github/workflows/ci.yml` runs it on every push
 
 ## Data
@@ -20,7 +20,7 @@ Data is CC BY 4.0, (c) Commonwealth of Australia (Geoscience Australia) 2026. An
 ## Conventions
 - Code should be easy to read.
 - Work on a branch and open a pull request; CI must pass.
-- Do not change `data/` or the pipeline script unless asked.
+- Do not change `data/` or the pipeline script (`pull.py`) unless asked.
 
 ## Planned, not yet built
 - Weather layer from BARRA2 reanalysis (wind and solar resource)
